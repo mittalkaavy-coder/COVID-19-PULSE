@@ -1,0 +1,299 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "p2table0000000000001",
+  "position": {
+    "x": 396,
+    "y": 594,
+    "z": 6,
+    "height": 454,
+    "width": 734,
+    "tabOrder": 6
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "covid_cleaned"
+                    }
+                  },
+                  "Property": "location"
+                }
+              },
+              "queryRef": "covid_cleaned.location",
+              "nativeQueryRef": "Country",
+              "displayName": "Country"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "covid_cleaned"
+                    }
+                  },
+                  "Property": "Total Reported Cases"
+                }
+              },
+              "queryRef": "covid_cleaned.Total Reported Cases",
+              "nativeQueryRef": "Total Cases",
+              "displayName": "Total Cases"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "covid_cleaned"
+                    }
+                  },
+                  "Property": "Total Reported Deaths"
+                }
+              },
+              "queryRef": "covid_cleaned.Total Reported Deaths",
+              "nativeQueryRef": "Total Deaths",
+              "displayName": "Total Deaths"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "covid_cleaned"
+                        }
+                      },
+                      "Property": "total_cases_per_million"
+                    }
+                  },
+                  "Function": 4
+                }
+              },
+              "queryRef": "Max(covid_cleaned.total_cases_per_million)",
+              "nativeQueryRef": "Cases / M",
+              "displayName": "Cases / M"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "covid_cleaned"
+                        }
+                      },
+                      "Property": "total_deaths_per_million"
+                    }
+                  },
+                  "Function": 4
+                }
+              },
+              "queryRef": "Max(covid_cleaned.total_deaths_per_million)",
+              "nativeQueryRef": "Deaths / M",
+              "displayName": "Deaths / M"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "covid_cleaned"
+                    }
+                  },
+                  "Property": "Average Smoothed Cases"
+                }
+              },
+              "queryRef": "covid_cleaned.Average Smoothed Cases",
+              "nativeQueryRef": "Avg Smoothed",
+              "displayName": "Avg Smoothed"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "covid_cleaned"
+                  }
+                },
+                "Property": "Total Reported Cases"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "autoSizeColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "118D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "covid_cleaned.location"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "126D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "covid_cleaned.Total Reported Cases"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "118D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "covid_cleaned.Total Reported Deaths"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "115D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Max(covid_cleaned.total_cases_per_million)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "115D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Max(covid_cleaned.total_deaths_per_million)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "116D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "covid_cleaned.Average Smoothed Cases"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Country Comparison KPI Summary'"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

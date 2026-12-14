@@ -1,0 +1,13 @@
+relationship 1d997fb4-ee85-4503-848a-be69ac14c947
+	joinOnDateBehavior: datePartOnly
+	fromColumn: covid_cleaned.date
+	toColumn: LocalDateTable_aa87fdbb-995e-450b-98b9-ba44ee8d309a.Date
+
+relationship 4c9a0d1e-2f3a-4b5c-8d6e-7f8a9b0c1d2e
+	fromColumn: covid_cleaned.location
+	toColumn: DimCountry.location
+
+relationship 5d0b1e2f-3a4b-4c5d-9e7f-8a9b0c1d2e3f
+	fromColumn: smoothed_case_peaks.country
+	toColumn: DimCountry.location
+

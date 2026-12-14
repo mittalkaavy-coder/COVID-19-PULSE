@@ -1,0 +1,63 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "58f7224563020cd3a684",
+  "position": {
+    "x": 1533,
+    "y": 130,
+    "z": 9,
+    "height": 110,
+    "width": 355,
+    "tabOrder": 9
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "covid_cleaned"
+                    }
+                  },
+                  "Property": "Average Smoothed Cases"
+                }
+              },
+              "queryRef": "covid_cleaned.Average Smoothed Cases",
+              "nativeQueryRef": "Average Smoothed Cases"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "value": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1000D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "2L"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "covid_cleaned.Average Smoothed Cases"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

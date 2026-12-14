@@ -1,0 +1,29 @@
+table DimCountry
+	lineageTag: 8a1b2c3d-4e5f-4a6b-8c9d-0e1f2a3b4c5d
+
+	column location
+		dataType: string
+		isKey
+		lineageTag: 8a1b2c3d-4e5f-4a6b-8c9d-0e1f2a3b4c5e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [location]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimCountry = calculated
+		mode: import
+		source =
+				DATATABLE(
+				    "location", STRING,
+				    {
+				        {"Brazil"},
+				        {"India"},
+				        {"South Africa"},
+				        {"United Kingdom"},
+				        {"United States"}
+				    }
+				)
+
+	annotation PBI_Id = 8a1b2c3d4e5f4a6b8c9d0e1f2a3b4c5f
+

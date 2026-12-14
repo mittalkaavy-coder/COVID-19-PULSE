@@ -1,0 +1,57 @@
+COVID-19 DATASET INSPECTION REPORT
+==================================================
+Original rows: 429435
+Filtered rows: 8378
+Columns: ['iso_code', 'continent', 'location', 'date', 'total_cases', 'new_cases', 'new_cases_smoothed', 'total_deaths', 'new_deaths', 'new_deaths_smoothed', 'total_cases_per_million', 'new_cases_per_million', 'total_deaths_per_million', 'new_deaths_per_million', 'population']
+
+DATE COVERAGE
+--------------------------------------------------
+Start date: 2020-01-05 00:00:00
+End date: 2024-08-12 00:00:00
+
+COUNTRY-WISE RECORDS
+--------------------------------------------------
+India: 1682 rows | 2020-01-05 to 2024-08-12
+United States: 1674 rows | 2020-01-05 to 2024-08-04
+Brazil: 1674 rows | 2020-01-05 to 2024-08-04
+United Kingdom: 1674 rows | 2020-01-05 to 2024-08-04
+South Africa: 1674 rows | 2020-01-05 to 2024-08-04
+
+MISSING VALUES
+--------------------------------------------------
+iso_code: 0 (0.00%)
+continent: 0 (0.00%)
+location: 0 (0.00%)
+date: 0 (0.00%)
+total_cases: 8 (0.10%)
+new_cases: 450 (5.37%)
+new_cases_smoothed: 475 (5.67%)
+total_deaths: 8 (0.10%)
+new_deaths: 8 (0.10%)
+new_deaths_smoothed: 33 (0.39%)
+total_cases_per_million: 8 (0.10%)
+new_cases_per_million: 450 (5.37%)
+total_deaths_per_million: 8 (0.10%)
+new_deaths_per_million: 8 (0.10%)
+population: 0 (0.00%)
+
+DUPLICATE COUNTRY-DATE RECORDS
+--------------------------------------------------
+Duplicate country-date records: 0
+
+NEGATIVE DAILY REPORTING VALUES
+--------------------------------------------------
+new_cases: 0
+new_deaths: 0
+
+MISSING CALENDAR DAYS
+--------------------------------------------------
+India: 0 missing dates out of 1682 expected dates
+United States: 0 missing dates out of 1674 expected dates
+Brazil: 0 missing dates out of 1674 expected dates
+United Kingdom: 0 missing dates out of 1674 expected dates
+South Africa: 0 missing dates out of 1674 expected dates
+
+IMPORTANT
+--------------------------------------------------
+Negative values and missing observations have been preserved. No corrections or imputations were applied.

@@ -1,0 +1,63 @@
+table smoothed_case_peaks
+	lineageTag: 7f8a1e20-6c4d-4b9a-91d2-3c8e5a7b9f01
+
+	column country
+		dataType: string
+		lineageTag: 7f8a1e20-6c4d-4b9a-91d2-3c8e5a7b9f02
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column peak_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 7f8a1e20-6c4d-4b9a-91d2-3c8e5a7b9f03
+		summarizeBy: none
+		sourceColumn: peak_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column peak_smoothed_cases
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 7f8a1e20-6c4d-4b9a-91d2-3c8e5a7b9f04
+		summarizeBy: sum
+		sourceColumn: peak_smoothed_cases
+
+		annotation SummarizationSetBy = Automatic
+
+	column peak_death_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 7f8a1e20-6c4d-4b9a-91d2-3c8e5a7b9f05
+		summarizeBy: none
+		sourceColumn: peak_death_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column peak_smoothed_deaths
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 7f8a1e20-6c4d-4b9a-91d2-3c8e5a7b9f06
+		summarizeBy: sum
+		sourceColumn: peak_smoothed_deaths
+
+		annotation SummarizationSetBy = Automatic
+
+	partition smoothed_case_peaks = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Study_Material\Prjoect\COVID Data Analyist Project\reports\analysis_outputs\smoothed_case_peaks.csv"), [Delimiter = ",", Columns = 5, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"country", type text}, {"peak_date", type date}, {"peak_smoothed_cases", type number}, {"peak_death_date", type date}, {"peak_smoothed_deaths", type number}}, "en-US")
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

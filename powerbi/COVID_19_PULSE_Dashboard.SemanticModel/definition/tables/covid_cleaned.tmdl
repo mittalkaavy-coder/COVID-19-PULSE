@@ -1,0 +1,190 @@
+table covid_cleaned
+	lineageTag: 3601b1b1-53c8-4fe8-8f80-52fd45ec4ef5
+
+	measure 'Total Reported Cases' =
+			
+			SUMX(
+			    VALUES(covid_cleaned[location]),
+			    CALCULATE(MAX(covid_cleaned[total_cases]))
+			)
+		formatString: 0
+		lineageTag: 87e7bdb8-dd1b-4537-8e67-375bab56438c
+
+	measure 'Average Smoothed Cases' =
+			
+			AVERAGE(covid_cleaned[new_cases_smoothed])
+		formatString: 0
+		lineageTag: 43ad2510-1080-472a-be0e-53f6ae0ad195
+
+	measure 'Total Reported Deaths' =
+			
+			SUMX(
+			    VALUES(covid_cleaned[location]),
+			    CALCULATE(MAX(covid_cleaned[total_deaths]))
+			)
+		formatString: 0
+		lineageTag: 4576d402-5f87-43bf-b9b2-aae9aa94ef20
+
+	measure 'Countries Covered' =
+			
+			DISTINCTCOUNT(covid_cleaned[location])
+		formatString: 0
+		lineageTag: 15c27789-7c33-42ff-a124-29825a5fdcae
+
+	column iso_code
+		dataType: string
+		lineageTag: 159cd9c7-d8f2-4988-93d4-9b173ab27ea7
+		summarizeBy: none
+		sourceColumn: iso_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column continent
+		dataType: string
+		lineageTag: cab567b5-a6a4-472c-b7f2-e79f4c315555
+		summarizeBy: none
+		sourceColumn: continent
+
+		annotation SummarizationSetBy = Automatic
+
+	column location
+		dataType: string
+		lineageTag: a6da090d-8fd9-4292-8d87-288a03a29223
+		summarizeBy: none
+		sourceColumn: location
+
+		annotation SummarizationSetBy = Automatic
+
+	column date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0736115c-51fd-4a30-b2de-104aae594d72
+		summarizeBy: none
+		sourceColumn: date
+
+		variation Variation
+			isDefault
+			relationship: 1d997fb4-ee85-4503-848a-be69ac14c947
+			defaultHierarchy: LocalDateTable_aa87fdbb-995e-450b-98b9-ba44ee8d309a.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column total_cases
+		dataType: int64
+		formatString: 0
+		lineageTag: cb03c63e-37db-41fe-b4c6-51996452a19d
+		summarizeBy: sum
+		sourceColumn: total_cases
+
+		annotation SummarizationSetBy = Automatic
+
+	column new_cases
+		dataType: int64
+		formatString: 0
+		lineageTag: a13261f4-d102-4f2d-b21f-bcc07e8e5481
+		summarizeBy: sum
+		sourceColumn: new_cases
+
+		annotation SummarizationSetBy = Automatic
+
+	column new_cases_smoothed
+		dataType: double
+		lineageTag: 7606be86-731f-4efc-a779-49eaea8fc809
+		summarizeBy: sum
+		sourceColumn: new_cases_smoothed
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_deaths
+		dataType: int64
+		formatString: 0
+		lineageTag: 27e2a837-378f-4edd-a0d2-f55447dd53ae
+		summarizeBy: sum
+		sourceColumn: total_deaths
+
+		annotation SummarizationSetBy = Automatic
+
+	column new_deaths
+		dataType: int64
+		formatString: 0
+		lineageTag: aa73d62c-7906-43d6-a0c8-0aed79fb7476
+		summarizeBy: sum
+		sourceColumn: new_deaths
+
+		annotation SummarizationSetBy = Automatic
+
+	column new_deaths_smoothed
+		dataType: double
+		lineageTag: cf341ef2-264d-4320-a618-18b9d0c0c347
+		summarizeBy: sum
+		sourceColumn: new_deaths_smoothed
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_cases_per_million
+		dataType: double
+		lineageTag: 44409559-3712-4032-9398-5595fd8e49cf
+		summarizeBy: sum
+		sourceColumn: total_cases_per_million
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column new_cases_per_million
+		dataType: double
+		lineageTag: 3a3f91b3-2758-4085-9f91-c2c64ea710b6
+		summarizeBy: sum
+		sourceColumn: new_cases_per_million
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_deaths_per_million
+		dataType: double
+		lineageTag: a66febe9-8e49-45fe-950f-22bd11575e7b
+		summarizeBy: sum
+		sourceColumn: total_deaths_per_million
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column new_deaths_per_million
+		dataType: double
+		lineageTag: cac57f24-d67e-4682-9a3a-7bd9d3bf5562
+		summarizeBy: sum
+		sourceColumn: new_deaths_per_million
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column population
+		dataType: int64
+		formatString: 0
+		lineageTag: b4868ea9-9902-4b74-bf20-65f4c1e1c561
+		summarizeBy: sum
+		sourceColumn: population
+
+		annotation SummarizationSetBy = Automatic
+
+	partition covid_cleaned = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Study_Material\Prjoect\COVID Data Analyist Project\data\processed\covid_cleaned.csv"), [Delimiter = ",", Columns = 15, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"iso_code", type text}, {"continent", type text}, {"location", type text}, {"date", type date}, {"total_cases", Int64.Type}, {"new_cases", Int64.Type}, {"new_cases_smoothed", type number}, {"total_deaths", Int64.Type}, {"new_deaths", Int64.Type}, {"new_deaths_smoothed", type number}, {"total_cases_per_million", type number}, {"new_cases_per_million", type number}, {"total_deaths_per_million", type number}, {"new_deaths_per_million", type number}, {"population", Int64.Type}}, "en-US")
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

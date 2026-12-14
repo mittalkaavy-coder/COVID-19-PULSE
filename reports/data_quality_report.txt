@@ -1,0 +1,82 @@
+COVID-19 DATA QUALITY ASSESSMENT
+============================================================
+Total records: 8378
+Total columns: 15
+Countries: 5
+Start date: 2020-01-05 00:00:00
+End date: 2024-08-12 00:00:00
+
+1. MISSING VALUE ANALYSIS
+------------------------------------------------------------
+iso_code: 0 missing (0.00%)
+continent: 0 missing (0.00%)
+location: 0 missing (0.00%)
+date: 0 missing (0.00%)
+total_cases: 8 missing (0.10%)
+new_cases: 450 missing (5.37%)
+new_cases_smoothed: 475 missing (5.67%)
+total_deaths: 8 missing (0.10%)
+new_deaths: 8 missing (0.10%)
+new_deaths_smoothed: 33 missing (0.39%)
+total_cases_per_million: 8 missing (0.10%)
+new_cases_per_million: 450 missing (5.37%)
+total_deaths_per_million: 8 missing (0.10%)
+new_deaths_per_million: 8 missing (0.10%)
+population: 0 missing (0.00%)
+
+2. DUPLICATE RECORD ANALYSIS
+------------------------------------------------------------
+Duplicate country-date records: 0
+
+3. NEGATIVE VALUE ANALYSIS
+------------------------------------------------------------
+new_cases: 0 negative values
+new_deaths: 0 negative values
+
+4. CUMULATIVE TREND CHECK
+------------------------------------------------------------
+total_cases: 0 decreases between consecutive available observations
+total_deaths: 0 decreases between consecutive available observations
+
+5. POPULATION VALIDATION
+------------------------------------------------------------
+Missing population values: 0
+Zero or negative population values: 0
+
+6. COUNTRY-WISE ANALYSIS
+------------------------------------------------------------
+
+Country: Brazil
+Records: 1674
+Date range: 2020-01-05 00:00:00 to 2024-08-04 00:00:00
+Missing calendar dates: 0
+
+Country: India
+Records: 1682
+Date range: 2020-01-05 00:00:00 to 2024-08-12 00:00:00
+Missing calendar dates: 0
+
+Country: South Africa
+Records: 1674
+Date range: 2020-01-05 00:00:00 to 2024-08-04 00:00:00
+Missing calendar dates: 0
+
+Country: United Kingdom
+Records: 1674
+Date range: 2020-01-05 00:00:00 to 2024-08-04 00:00:00
+Missing calendar dates: 0
+
+Country: United States
+Records: 1674
+Date range: 2020-01-05 00:00:00 to 2024-08-04 00:00:00
+Missing calendar dates: 0
+
+7. CLEANING DECISIONS
+------------------------------------------------------------
+Date values converted to datetime.
+Numeric columns converted to numeric types.
+Records sorted by country and date.
+Missing values preserved.
+Negative reporting values preserved.
+No records arbitrarily deleted.
+Original raw dataset remains unchanged.

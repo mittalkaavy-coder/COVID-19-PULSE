@@ -1,0 +1,23 @@
+model Model
+	culture: en-IN
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["covid_cleaned","smoothed_case_peaks"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table covid_cleaned
+ref table DateTableTemplate_a4f05e72-0a3d-4cf7-818e-21704861e582
+ref table LocalDateTable_aa87fdbb-995e-450b-98b9-ba44ee8d309a
+ref table smoothed_case_peaks
+ref table DimCountry
+
+ref cultureInfo en-IN
+
